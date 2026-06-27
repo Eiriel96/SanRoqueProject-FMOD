@@ -43,6 +43,7 @@ public class StartOfDayUI : BasePanel
     {
         Populate(tasks);
         Time.timeScale = 0f;
+        SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.UIStartOfDay);
         base.Open();
     }
 

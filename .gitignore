@@ -84,6 +84,11 @@ mono_crash.*
 # Crashlytics generated file
 crashlytics-build.properties
 
+# FMOD generated cache
+/FMOD/**/.cache/
+/FMOD/*.backup-before-codex-fmod/
+/FMOD/*.codex-probe-*/
+
 # TestRunner generated files
 InitTestScene*.unity*
 

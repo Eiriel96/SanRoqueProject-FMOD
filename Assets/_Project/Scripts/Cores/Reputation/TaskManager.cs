@@ -71,8 +71,13 @@ public class TaskManager : MonoBehaviour
         if (quedanExpansiones)
         {
             categories.Add(TaskCategory.Refugio);
+            CapacityManager.Instance?.EnableExpansion();
         }
-        // No llamamos DisableExpansion acá — se deshabilita solo cuando se compra
+        else
+        {
+            CapacityManager.Instance?.DisableExpansion();
+        }
+
 
         // TODO: cuando haya prefabs de mejora, agregar lógica para días impares:
         // bool esDiaDeMejora = !esDiaDeRefugio && TieneCorralesParaMejorar();

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{9fee9a2c-749c-42dd-b015-3ed806a78d50}">
+		<property name="assetPath">
+			<value>sanroque_gameover.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.45000000000000001</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{fa5c569e-78d9-46fc-958a-f606bd141e5c}</destination>
+		</relationship>
+	</object>
+</objects>

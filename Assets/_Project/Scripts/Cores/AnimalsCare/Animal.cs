@@ -199,7 +199,11 @@ public class Animal : MonoBehaviour
         bool currentlySick = IsSick;
         bool currentlySad = IsSad;
 
-        if((currentlySick && !wasSick) || (currentlySad && !wasSad)) audioSource.PlayOneShot(sadClip);
+        if((currentlySick && !wasSick) || (currentlySad && !wasSad))
+        {
+            audioSource.PlayOneShot(sadClip);
+            SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.AnimalSad, transform.position);
+        }
 
         if((wasSick && !currentlySick) || (wasSad && !currentlySad)) PlayReaction(ReactionType.Happy);
         
@@ -225,11 +229,13 @@ public class Animal : MonoBehaviour
             case ReactionType.Bark:
                 animator.SetTrigger("Bark");
                 audioSource.PlayOneShot(barkClip);
+                SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.AnimalBark, transform.position);
 
                 break;
             case ReactionType.Happy:
                 animator.SetTrigger("Happy");
                 audioSource.PlayOneShot(barkClip);
+                SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.AnimalHappy, transform.position);
                 break;
             case ReactionType.Love:
                 animator.SetTrigger("Love");
@@ -255,6 +261,7 @@ public class Animal : MonoBehaviour
                 if (IsCritical) {
                     
                     audioSource.PlayOneShot(angryClip);
+                    SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.AnimalAngry, transform.position);
                     break; 
                 }
                 
@@ -266,6 +273,7 @@ public class Animal : MonoBehaviour
                 {
                     PlayReaction(ReactionType.Eating);
                     audioSource.PlayOneShot(eatClip); 
+                    SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.AnimalEat, transform.position);
                 }
 
                 break;
@@ -274,6 +282,7 @@ public class Animal : MonoBehaviour
                 {
                     
                     audioSource.PlayOneShot(angryClip);
+                    SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.AnimalAngry, transform.position);
                     break;
                 }
 
@@ -284,6 +293,7 @@ public class Animal : MonoBehaviour
                 {
                     PlayReaction(ReactionType.Drinking);
                     audioSource.PlayOneShot(drinkClip);
+                    SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.AnimalDrink, transform.position);
                 }
 
                 break;
@@ -291,6 +301,7 @@ public class Animal : MonoBehaviour
                 if (IsCritical)
                 {                
                     audioSource.PlayOneShot(angryClip);
+                    SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.AnimalAngry, transform.position);
                     break;
                 }
 
@@ -313,6 +324,7 @@ public class Animal : MonoBehaviour
                 Feed(60f);
                 Drink(60f);
                 Pet(30);
+                SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.AnimalMedicine, transform.position);
                 
                 break;
         }    
@@ -426,6 +438,7 @@ public class Animal : MonoBehaviour
         loopAudioSource.clip = pantingClip;
         loopAudioSource.loop = true;
         loopAudioSource.Play();
+        SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.AnimalPetting, transform.position);
     }
 
     public void StopPettingSound()

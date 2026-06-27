@@ -163,11 +163,13 @@ public class CapacityManager : MonoBehaviour
         if (!MoneyManager.Instance.TrySpend(tier.unlockCost))
         {
             Debug.Log($"CapacityManager: dinero insuficiente. Costo: ${tier.unlockCost}");
+            SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.UICannotAfford);
             return false;
         }
 
         _unlockedTiers.Add(nextTierIndex);
         RefreshUI();
+        SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.ShelterUnlock);
 
         gridManager.UnlockNeighbors(row, column);
         

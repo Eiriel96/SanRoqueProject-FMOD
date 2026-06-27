@@ -26,6 +26,7 @@ public class ButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         StopAllCoroutines();
         StartCoroutine(ScaleTo(targetScale));
+        NotifyMenuAudio(true);
     }
 
     // Se ejecuta cuando el mouse SALE del botón
@@ -33,6 +34,27 @@ public class ButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         StopAllCoroutines();
         StartCoroutine(ScaleTo(originalScale));
+        NotifyMenuAudio(false);
+    }
+
+    private void NotifyMenuAudio(bool isHovering)
+    {
+        string buttonName = gameObject.name.ToLowerInvariant();
+
+        if (buttonName.Contains("options") || buttonName.Contains("opciones"))
+        {
+            if (isHovering)
+                SanRoqueFmodMenuAudio.ShowOptionsLayer();
+            else
+                SanRoqueFmodMenuAudio.ShowMainLayer();
+        }
+        else if (buttonName.Contains("exit") || buttonName.Contains("salir") || buttonName.Contains("quit"))
+        {
+            if (isHovering)
+                SanRoqueFmodMenuAudio.ShowExitLayer();
+            else
+                SanRoqueFmodMenuAudio.ShowMainLayer();
+        }
     }
 
     // Corrutina para que el cambio de tamaño sea suave y no un golpe seco

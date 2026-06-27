@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{eb9e35b2-a26f-403e-a7ec-16426965e521}">
+		<property name="assetPath">
+			<value>sanroque_end_day.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.80000000000000004</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{fa5c569e-78d9-46fc-958a-f606bd141e5c}</destination>
+		</relationship>
+	</object>
+</objects>

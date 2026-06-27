@@ -1,0 +1,26 @@
+public enum SanRoqueFmodEvent
+{
+    MenuMain,
+    MenuOptions,
+    MenuExitHover,
+    AmbienceShelterLow,
+    AmbienceShelterHigh,
+    MusicExplore,
+    MusicPause,
+    MusicTension,
+    MenuIntro,
+    UIStartOfDay,
+    UIPurchase,
+    UICannotAfford,
+    UIEndOfDay,
+    UIGameOver,
+    ShelterUnlock,
+    AnimalBark,
+    AnimalHappy,
+    AnimalSad,
+    AnimalAngry,
+    AnimalEat,
+    AnimalDrink,
+    AnimalPetting,
+    AnimalMedicine
+}

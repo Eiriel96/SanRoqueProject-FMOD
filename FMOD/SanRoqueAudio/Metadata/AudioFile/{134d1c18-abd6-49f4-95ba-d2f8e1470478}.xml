@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{134d1c18-abd6-49f4-95ba-d2f8e1470478}">
+		<property name="assetPath">
+			<value>sanroque_sfx.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.22</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{fa5c569e-78d9-46fc-958a-f606bd141e5c}</destination>
+		</relationship>
+	</object>
+</objects>

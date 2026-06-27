@@ -51,11 +51,16 @@ public class ShopSidebarButton : MonoBehaviour
 
         // Descuenta dinero. Si no alcanza, TrySpend devuelve false (no debería
         // pasar si el botón está bien deshabilitado, pero se chequea igual).
-        if (!MoneyManager.Instance.TrySpend(cost)) return;
+        if (!MoneyManager.Instance.TrySpend(cost))
+        {
+            SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.UICannotAfford);
+            return;
+        }
 
         // Suma al inventario. Esto debería disparar OnInventoryChanged para
         // que la sidebar refresque las cantidades en pantalla.
         InventoryManager.Instance.AddItem(itemData.inventoryType, 1);
+        SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.UIPurchase);
 
         // Reporta la compra para las tasks de Tienda.
         TaskManager.Instance.ReportShopPurchase(itemData.inventoryType, 1);

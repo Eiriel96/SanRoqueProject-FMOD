@@ -97,9 +97,14 @@ public class ShopItemPanelUI : BasePanel
 
         int totalCost = _currentItem.pricePerUnit * _quantity;
 
-        if (!MoneyManager.Instance.TrySpend(totalCost)) return;
+        if (!MoneyManager.Instance.TrySpend(totalCost))
+        {
+            SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.UICannotAfford);
+            return;
+        }
 
         InventoryManager.Instance.AddItem(_currentItem.inventoryType, _quantity);
+        SanRoqueFmodAudio.PlayOneShot(SanRoqueFmodEvent.UIPurchase);
         TaskManager.Instance.ReportShopPurchase(_currentItem.inventoryType, _quantity);
 
         _quantity = 1;

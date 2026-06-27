@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{aa32dbf0-82c6-4af1-9301-8fd4f487982d}">
+		<property name="assetPath">
+			<value>sanroque_menu_options_a.wav</value>
+		</property>
+	</object>
+</objects>

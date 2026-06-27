@@ -59,6 +59,7 @@ public class EndOfDayUI : BasePanel
 
         int projectedMoney = MoneyManager.Instance.CurrentMoney + baseReward + bonus;
         isGameOver = ShouldGameOver(projectedMoney);
+        SanRoqueFmodAudio.PlayOneShot(isGameOver ? SanRoqueFmodEvent.UIGameOver : SanRoqueFmodEvent.UIEndOfDay);
 
         titleText.text = isGameOver ? "GAME OVER" : $"FIN DEL DÍA {day}";
         animalsText.text = $"Ayudaste a {totalAnimals} animales en total";

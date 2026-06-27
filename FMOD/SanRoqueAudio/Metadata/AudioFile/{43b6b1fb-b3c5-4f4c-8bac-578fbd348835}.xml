@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{43b6b1fb-b3c5-4f4c-8bac-578fbd348835}">
+		<property name="assetPath">
+			<value>sanroque_music_pause_b.wav</value>
+		</property>
+	</object>
+</objects>
